@@ -34,7 +34,7 @@ class HashTokenLoginController extends AbstractAuthenticationController
     /**
      * @param ActionRequest|null $originalRequest
      */
-    protected function onAuthenticationSuccess(ActionRequest $originalRequest = null)
+    protected function onAuthenticationSuccess(?ActionRequest $originalRequest = null)
     {
         $tokenHash = $this->request->getArgument('_authenticationHashToken');
         $token = $this->hashAndRolesRepository->findByIdentifier($tokenHash);
@@ -72,7 +72,7 @@ class HashTokenLoginController extends AbstractAuthenticationController
      * @param NodeInterface|null $nodeToRedirectTo
      * @throws StopActionException
      */
-    protected function redirectToWorkspace(string $workspaceName, NodeInterface $nodeToRedirectTo = null): void
+    protected function redirectToWorkspace(string $workspaceName, ?NodeInterface $nodeToRedirectTo = null): void
     {
         /** @var ContentContext $context */
         $context = $this->contextFactory->create(['workspaceName' => $workspaceName]);
