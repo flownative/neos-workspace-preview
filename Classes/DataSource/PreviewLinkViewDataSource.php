@@ -58,7 +58,7 @@ class PreviewLinkViewDataSource implements DataSourceInterface
      * @return array
      * @throws MissingActionNameException
      */
-    public function getData(NodeInterface $node = null, array $arguments = []): array
+    public function getData(?NodeInterface $node = null, array $arguments = []): array
     {
         $link = $this->getLink($node, $error);
         return [
@@ -75,7 +75,7 @@ class PreviewLinkViewDataSource implements DataSourceInterface
      * @return string
      * @throws MissingActionNameException
      */
-    protected function getLink(NodeInterface $node = null, string &$error = null): string
+    protected function getLink(?NodeInterface $node = null, ?string &$error = null): string
     {
         if ($node === null) {
             $error = self::ERROR_MISSING_NODE;
